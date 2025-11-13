@@ -17,7 +17,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="flex border-b border-[#ececec] py-4 px-4 sm:px-10 bg-white min-h-[70px] tracking-wide z-50 relative">
+    <header className="flex border-b border-[#e1e1e1] px-6 min-h-[70px] tracking-wide z-50 relative">
       <div className="flex flex-wrap items-center justify-between gap-5 w-full">
         <Image width={300} height={300} src={topLogo} alt="logo" />
         <a href="javascript:void(0)" className="hidden max-sm:block">

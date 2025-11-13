@@ -25,7 +25,7 @@ export default function Sidebar() {
   ];
 
   return (
-    <nav className="flex flex-col min-h-screen min-w-[100px] items-center py-4 px-3  bg-accent relative">
+    <nav className="fixed left-0 top-0 flex flex-col min-h-screen min-w-[100px] items-center py-4 px-3  bg-accent ">
       {/* Logo */}
       <Image src={sideLogo} alt="logo" width={48} height={48} />
 

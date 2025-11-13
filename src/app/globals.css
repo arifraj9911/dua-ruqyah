@@ -1,13 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-
   --font-poppins: "Poppins", sans-serif;
-  
+
   --color-primary: #3c755e;
   --color-secondary: #b6c7d0;
   --color-accent: #f0f7f0;
+  --color-background: #fafff9;
 }
-
-
-
