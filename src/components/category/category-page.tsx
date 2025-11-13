@@ -6,8 +6,13 @@ import CategorySearch from "../ui/category-search";
 import Image from "next/image";
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { Dua, DuaCategory, SubCategory } from "@/types/category-props";
 
-export default function CategoryPage() {
+interface CategoryPageProps {
+  onContentChange: (content: any) => void;
+}
+
+export default function CategoryPage({ onContentChange }: CategoryPageProps) {
   const [expandedCategories, setExpandedCategories] = useState<
     Record<number, boolean>
   >({});
@@ -35,6 +40,35 @@ export default function CategoryPage() {
       [subCategoryId]: !prev[subCategoryId],
     }));
   };
+
+  const handleCategoryClick = (category: DuaCategory) => {
+    onContentChange({
+      category: category,
+    });
+  };
+
+  const handleSubCategoryClick = (
+    category: DuaCategory,
+    subCategory: SubCategory
+  ) => {
+    onContentChange({
+      category: category,
+      subCategory: subCategory,
+    });
+  };
+
+  const handleDuaClick = (
+    category: DuaCategory,
+    subCategory: SubCategory,
+    dua: Dua
+  ) => {
+    onContentChange({
+      category: category,
+      subCategory: subCategory,
+      dua: dua,
+    });
+  };
+
   return (
     <div className="h-screen overflow-hidden flex flex-col">
       <CategorySearch />
@@ -45,7 +79,10 @@ export default function CategoryPage() {
             <div key={category.id} className="">
               {/* Category Header */}
               <div
-                onClick={() => toggleCategory(category.id)}
+                onClick={() => {
+                  toggleCategory(category.id);
+                  handleCategoryClick(category);
+                }}
                 className="flex items-start gap-3 py-4 px-2 rounded-xl cursor-pointer hover:bg-accent transition-colors"
               >
                 <div className="text-3xl shrink-0">
@@ -82,7 +119,10 @@ export default function CategoryPage() {
                     <div key={subCategory.id} className="">
                       {/* Subcategory Header */}
                       <div
-                        onClick={() => toggleSubCategory(subCategory.id)}
+                        onClick={() => {
+                          toggleSubCategory(subCategory.id);
+                          handleSubCategoryClick(category, subCategory);
+                        }}
                         className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer hover:bg-accent transition-colors"
                       >
                         <div className="shrink-0 text-gray-400">
@@ -101,11 +141,17 @@ export default function CategoryPage() {
 
                       {/* Duas List */}
                       {expandedSubCategories[subCategory.id] && (
-                        <div className=" pl-11 py-1">
+                        <div className="pl-11 py-1">
                           {subCategory.duas.length > 0 ? (
                             subCategory.duas.map((dua) => (
-                              <div key={dua.id} className="py-1 cursor-pointer">
-                                <h4 className="text-sm  font-medium text-black/75 hover:text-primary/70 mb-1 ">
+                              <div
+                                onClick={() =>
+                                  handleDuaClick(category, subCategory, dua)
+                                }
+                                key={dua.id}
+                                className="py-1 cursor-pointer"
+                              >
+                                <h4 className="text-sm font-medium text-black/75 hover:text-primary/70 mb-1">
                                   {dua.title}
                                 </h4>
                               </div>
